@@ -5,8 +5,9 @@ hosts one live workout session at a time: ChatGPT logs your sets as you go,
 shows you the exact finished workout before saving, and writes it to Hevy
 only after you approve. One deployment serves one Hevy account.
 
-<!-- Screenshot placeholder: save the session screenshot as docs/session-screenshot.png (same name as below) and it will render here. -->
-![A workout session finishing in ChatGPT: summary, sets table, and an Approve & save button](docs/session-screenshot.png)
+| Mid-workout set logging | Workout summary awaiting approval |
+| --- | --- |
+| <img src="docs/gym-log-mid-workout.jpg" width="295" alt="Seated leg curl set logged with the next set target and rest time"> | <img src="docs/gym-log-before-save.jpg" width="295" alt="Completed workout summary with the Approve &amp; save workout button"> |
 
 ## What it does
 
