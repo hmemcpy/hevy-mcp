@@ -1,9 +1,8 @@
 # hevy-mcp
 
-Talk to your Hevy workouts through ChatGPT — and train with it. This server
-hosts one live workout session at a time: ChatGPT logs your sets as you go,
-shows you the exact finished workout before saving, and writes it to Hevy
-only after you approve. One deployment serves one Hevy account.
+An MCP server for [Hevy](https://www.hevyapp.com/) running on Cloudflare Workers, built so I can query my training history and log workouts straight from ChatGPT (or Codex, or any MCP client).
+
+Each deployment serves a single Hevy account and holds one live workout session at a time. As you train, you can log sets in conversation, get suggestions for the next set, and review the full workout before anything gets saved. Every write is preview-first - nothing touches your Hevy account until you explicitly approve that exact preview (and stale previews are rejected).
 
 | Mid-workout set logging | Workout summary awaiting approval |
 | --- | --- |
@@ -11,40 +10,30 @@ only after you approve. One deployment serves one Hevy account.
 
 ## What it does
 
-- **Train live.** "Start my Pull routine" — every set is confirmed as you log
-  it, with next-set recommendations.
-- **Save safely.** Finishing always previews first; nothing reaches Hevy
-  until you approve that exact preview, and stale previews are rejected.
-- **Read everything.** Workouts, routines, exercise history, body
-  measurements, account.
-- **See progress.** "How's my volume trending?" — a 1–12 week training
-  summary with per-workout rows and a weight trend.
-- **Fix and adjust.** Correct saved workouts, insert missed exercises, update
-  routine targets, save a body measurement — every write is preview-first.
-- **Find exercises.** Standard and custom exercise search from Hevy's own
-  catalog, optionally enriched with your own metadata.
-- **Get notified.** A webhook endpoint records the moment any workout is
-  saved, from the phone or from ChatGPT.
+- **Live workout sessions:** Start a session from one of your routines ("Start my Pull routine"), log sets as you go with next-set suggestions, and review the finished workout before saving.
+- **Read access:** Workouts, routines, exercise history, body measurements, and account info.
+- **Progress summaries:** 1 to 12 week training summaries with per-workout rows and weight trends ("How's my volume trending?").
+- **Safe edits:** Fix saved workouts, insert missed exercises, update routine targets, or log a body measurement - all previewed and confirmed before writing.
+- **Exercise search:** Search Hevy's standard and custom exercise catalog, optionally enriched with your own metadata overlay.
+- **Webhooks:** Records the moment a workout is saved, whether from the phone app or from ChatGPT.
 
-Two guided prompts, `start_workout_from_routine` and
-`analyze_workout_progress`, run the session and analysis flows end to end.
+It also includes two guided prompts, `start_workout_from_routine` and `analyze_workout_progress`, to drive the session and progress flows end to end.
 
-## Set it up
+## Setup
 
-You need a Hevy Pro developer key, a Cloudflare account, and a ChatGPT plan
-with custom MCP apps.
+You'll need a Hevy Pro API key, a Cloudflare account, and a ChatGPT plan with custom MCP apps (or another MCP client).
 
 | Guide | What's in it |
 | --- | --- |
 | [Deploy your own Worker](docs/deployment.md) | Cloudflare setup, secrets, verification |
-| [Connect ChatGPT](docs/chatgpt.md) | OAuth, the access model, safe first checks |
-| [Gym Log coaching guide](docs/gym-log.md) | Live set cards, finish approval and save verification |
+| [Connect ChatGPT](docs/chatgpt.md) | OAuth, access model, safe first checks |
+| [Gym Log coaching guide](docs/gym-log.md) | Live set cards, finish approval, and save verification |
 | [Other clients](docs/clients.md) | Codex plugin and more |
-| [Development](docs/development.md) | Run locally, repository layout, limits |
-| [Exercise catalog](docs/catalog.md) | The optional owner-supplied overlay |
+| [Development](docs/development.md) | Local dev, repo layout, limits |
+| [Exercise catalog](docs/catalog.md) | Optional custom metadata overlay |
 | [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) | Data handling · how to contribute |
 
-Version check once deployed:
+Once deployed, you can verify it with:
 
 ```sh
 curl https://YOUR-WORKER.workers.dev/health
@@ -53,5 +42,4 @@ curl https://YOUR-WORKER.workers.dev/health
 
 ## License
 
-Apache-2.0. Copyright 2026 Igal Tabachnik. This project is not affiliated
-with Hevy; the license covers this code and documentation only.
+Apache-2.0. Copyright 2026 Igal Tabachnik. This project is not affiliated with Hevy; the license covers this code and documentation only.
