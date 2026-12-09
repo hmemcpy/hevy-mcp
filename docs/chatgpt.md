@@ -43,6 +43,8 @@ Only one hosted draft can be active at a time. Use `get_active_workout_session` 
 
 If standard exercise search reports `catalog_not_configured`, Hevy returned no templates and no owner catalog is bundled for this deployment. `list_custom_exercises` lists your custom templates directly. The server's `start_workout_from_routine` prompt carries the full session and finish-approval flow: preview first, explicit approval of the exact preview, then a save confirmed against the actual response. `get_server_info` reports the deployed version if you need to confirm which release you are talking to.
 
+For the full coaching workflow, including live set cards and exact-preview approval, see the [Gym Log guide](gym-log.md).
+
 ## OAuth access and revocation
 
 The automation token approves new OAuth grants and separately protects REST endpoints. The OAuth provider stores connection state in `OAUTH_KV`. Once a client has a grant, it uses OAuth tokens rather than resubmitting the automation token on every call.

@@ -37,6 +37,7 @@ with custom MCP apps.
 | --- | --- |
 | [Deploy your own Worker](docs/deployment.md) | Cloudflare setup, secrets, verification |
 | [Connect ChatGPT](docs/chatgpt.md) | OAuth, the access model, safe first checks |
+| [Gym Log coaching guide](docs/gym-log.md) | Live set cards, finish approval and save verification |
 | [Other clients](docs/clients.md) | Codex plugin and more |
 | [Development](docs/development.md) | Run locally, repository layout, limits |
 | [Exercise catalog](docs/catalog.md) | The optional owner-supplied overlay |
